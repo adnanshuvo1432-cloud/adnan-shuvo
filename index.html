@@ -47,7 +47,7 @@
     .btn:hover{transform:translateY(-3px);box-shadow:0 8px 25px #e5091433}
     .portrait-wrap{display:flex;justify-content:center;align-items:center}
     .portrait{width:min(350px,78vw);aspect-ratio:4/5;border:1px solid #6b2025;padding:10px;position:relative;background:linear-gradient(145deg,#281013,#0c0c0c);box-shadow:22px 22px 0 rgba(229,9,20,.12)}
-    .portrait img{width:100%;height:100%;object-fit:cover;display:block;filter:grayscale(100%);background:#151515}
+    .portrait img{width:100%;height:100%;object-fit:cover;display:block;background:#151515}
     .photo-note{position:absolute;bottom:20px;left:20px;right:20px;text-align:center;background:#050505c9;padding:8px;font-size:10px;color:#ccc;letter-spacing:1px}
     section{padding:88px 0}
     .eyebrow{font-size:10px;letter-spacing:4px;color:var(--red);font-weight:800;text-transform:uppercase;margin-bottom:8px}
@@ -81,7 +81,7 @@
     .section-top{display:flex;justify-content:space-between;align-items:end;gap:20px;margin-bottom:28px}
     .section-top .heading{margin-bottom:0}
     .section-top p{color:var(--muted);font-size:12px;max-width:360px}
-    .gallery-note{border:1px dashed #4a2427;padding:28px;text-align:center;color:var(--muted);font-family:"Hind Siliguri",sans-serif}
+    .gallery-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:28px}.gallery-item{position:relative;overflow:hidden;aspect-ratio:4/5;background:#111;border:1px solid #302022}.gallery-item img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .45s ease}.gallery-item:hover img{transform:scale(1.045)}.gallery-item:after{content:"";position:absolute;inset:55% 0 0;background:linear-gradient(transparent,rgba(0,0,0,.55));pointer-events:none}.gallery-item img:not([src]){display:none}.gallery-caption{position:absolute;z-index:1;left:14px;bottom:10px;font-size:10px;letter-spacing:2px;color:#fff}.gallery-item img[alt=""]{object-position:center}.gallery-empty{display:none;border:1px dashed #4a2427;padding:28px;text-align:center;color:var(--muted);font-family:"Hind Siliguri",sans-serif}@media(max-width:650px){.gallery-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}}
     .gallery-note strong{display:block;color:#eee;margin-bottom:6px}
     .signature{font-size:10px;letter-spacing:2px;color:var(--muted);margin-top:18px}
     .signature b{color:#ddd}
@@ -166,7 +166,7 @@
   <section id="gallery">
     <div class="container">
       <div class="eyebrow">MOMENTS & MEMORIES</div><h2 class="heading">My <span class="red">Gallery</span></h2>
-      <div class="gallery-note"><strong>তোমার ছবির জায়গা</strong>এই অংশে পরে নিজের পছন্দের ছবি যোগ করা যাবে। আপাতত মূল প্রোফাইল ছবির জন্য <b>my-photo.jpg</b> ফাইলটি index.html-এর একই ফোল্ডারে রাখো।</div>
+      <div class="gallery-grid" aria-label="Adnan Shuvo photo gallery"><figure class="gallery-item"><img src="gallery-01.jpg" alt="Adnan Shuvo gallery photo 1" loading="lazy" onerror="this.closest('.gallery-item').hidden=true"><figcaption class="gallery-caption">MOMENT 01</figcaption></figure><figure class="gallery-item"><img src="gallery-02.jpg" alt="Adnan Shuvo gallery photo 2" loading="lazy" onerror="this.closest('.gallery-item').hidden=true"><figcaption class="gallery-caption">MOMENT 02</figcaption></figure><figure class="gallery-item"><img src="gallery-03.jpg" alt="Adnan Shuvo gallery photo 3" loading="lazy" onerror="this.closest('.gallery-item').hidden=true"><figcaption class="gallery-caption">MOMENT 03</figcaption></figure><figure class="gallery-item"><img src="gallery-04.jpg" alt="Adnan Shuvo gallery photo 4" loading="lazy" onerror="this.closest('.gallery-item').hidden=true"><figcaption class="gallery-caption">MOMENT 04</figcaption></figure><figure class="gallery-item"><img src="gallery-05.jpg" alt="Adnan Shuvo gallery photo 5" loading="lazy" onerror="this.closest('.gallery-item').hidden=true"><figcaption class="gallery-caption">MOMENT 05</figcaption></figure><figure class="gallery-item"><img src="gallery-06.jpg" alt="Adnan Shuvo gallery photo 6" loading="lazy" onerror="this.closest('.gallery-item').hidden=true"><figcaption class="gallery-caption">MOMENT 06</figcaption></figure><figure class="gallery-item"><img src="gallery-07.jpg" alt="Adnan Shuvo gallery photo 7" loading="lazy" onerror="this.closest('.gallery-item').hidden=true"><figcaption class="gallery-caption">MOMENT 07</figcaption></figure><figure class="gallery-item"><img src="gallery-08.jpg" alt="Adnan Shuvo gallery photo 8" loading="lazy" onerror="this.closest('.gallery-item').hidden=true"><figcaption class="gallery-caption">MOMENT 08</figcaption></figure><figure class="gallery-item"><img src="gallery-09.jpg" alt="Adnan Shuvo gallery photo 9" loading="lazy" onerror="this.closest('.gallery-item').hidden=true"><figcaption class="gallery-caption">MOMENT 09</figcaption></figure></div><p class="gallery-empty" id="galleryEmpty">গ্যালারির ছবিগুলো শিগগিরই এখানে দেখা যাবে।</p>
     </div>
   </section>
 
@@ -200,6 +200,9 @@
   menuBtn.addEventListener('click',()=>{const open=navLinks.classList.toggle('open');menuBtn.setAttribute('aria-expanded',String(open));menuBtn.textContent=open?'×':'☰';});
   navLinks.querySelectorAll('a').forEach(link=>link.addEventListener('click',()=>{navLinks.classList.remove('open');menuBtn.setAttribute('aria-expanded','false');menuBtn.textContent='☰';}));
   document.getElementById('year').textContent=new Date().getFullYear();
+  const galleryItems=[...document.querySelectorAll('.gallery-item')];
+  const galleryEmpty=document.getElementById('galleryEmpty');
+  galleryItems.forEach(item=>item.querySelector('img').addEventListener('error',()=>{item.hidden=true;if(galleryItems.every(card=>card.hidden))galleryEmpty.style.display='block';}));
 </script>
 </body>
 </html>
