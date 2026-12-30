@@ -4,12 +4,15 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="theme-color" content="#080808">
+  <meta name="color-scheme" content="dark">
+  <meta name="robots" content="index,follow">
   <meta name="description" content="Adnan Shuvo (শুভ) — Words, thoughts and visuals. Personal portfolio, writings and social links.">
   <meta name="keywords" content="Adnan Shuvo, শুভ, Adnan Shuvo writings, Bangla quotes, personal website">
   <meta name="author" content="Adnan Shuvo">
   <meta property="og:title" content="ADNAN SHUVO | শুভ">
   <meta property="og:description" content="Words, Thoughts & Visuals">
   <meta property="og:type" content="website">
+  <meta name="twitter:card" content="summary">
   <title>ADNAN SHUVO | শুভ — Words, Thoughts & Visuals</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -22,6 +25,7 @@
     a{color:inherit;text-decoration:none}
     button{font:inherit}
     .container{width:min(var(--max),calc(100% - 40px));margin:auto}
+    .skip-link{position:absolute;left:12px;top:-60px;z-index:100;background:var(--red);color:#fff;padding:10px 14px;border-radius:6px;font-weight:700}.skip-link:focus{top:12px}
     .red{color:var(--red)}
     header{position:sticky;top:0;z-index:20;background:rgba(5,5,5,.94);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
     .nav{height:76px;display:flex;align-items:center;justify-content:space-between;gap:24px}
@@ -101,20 +105,21 @@
   </style>
 </head>
 <body>
+<a class="skip-link" href="#main-content">মূল কনটেন্টে যান</a>
 <header>
   <div class="container nav">
     <a class="brand" href="#home" aria-label="Adnan Shuvo home">
       <span class="brand-mark">A</span>
       <span>ADNAN SHUVO <small>WORDS • THOUGHTS • VISUALS</small></span>
     </a>
-    <button class="menu" id="menuBtn" aria-label="Open navigation" aria-expanded="false">☰</button>
+    <button class="menu" id="menuBtn" aria-label="Open navigation" aria-controls="navLinks" aria-expanded="false">☰</button>
     <ul class="navlinks" id="navLinks">
       <li><a href="#home">HOME</a></li><li><a href="#about">ABOUT</a></li><li><a href="#thoughts">THOUGHTS</a></li><li><a href="#gallery">GALLERY</a></li><li><a href="#social">SOCIAL</a></li><li><a href="#contact">CONTACT</a></li>
     </ul>
   </div>
 </header>
 
-<main>
+<main id="main-content" tabindex="-1">
   <section class="hero" id="home">
     <div class="container hero-grid">
       <div class="hero-copy">
@@ -126,7 +131,7 @@
       </div>
       <div class="portrait-wrap">
         <div class="portrait">
-          <img src="my-photo.jpg" alt="Adnan Shuvo portrait" onerror="this.style.display='none';this.nextElementSibling.style.display='grid'">
+          <img src="my-photo.jpg" alt="Adnan Shuvo portrait" decoding="async" fetchpriority="high" onerror="this.style.display='none';this.nextElementSibling.style.display='grid'">
           <div class="photo-note" style="display:none;position:absolute;inset:10px;place-items:center;font-size:26px;color:#e50914;font-weight:900">ADNAN SHUVO<br><small style="font-size:10px;color:#aaa">ADD YOUR PHOTO AS my-photo.jpg</small></div>
           <div class="photo-note">ADNAN SHUVO • শুভ</div>
         </div>
@@ -166,7 +171,7 @@
   <section id="gallery">
     <div class="container">
       <div class="eyebrow">MOMENTS & MEMORIES</div><h2 class="heading">My <span class="red">Gallery</span></h2>
-      <div class="gallery-grid" aria-label="Adnan Shuvo photo gallery"><figure class="gallery-item"><img src="gallery-01.jpg" alt="Adnan Shuvo gallery photo 1" loading="lazy" onerror="this.closest('.gallery-item').hidden=true"><figcaption class="gallery-caption">MOMENT 01</figcaption></figure><figure class="gallery-item"><img src="gallery-02.jpg" alt="Adnan Shuvo gallery photo 2" loading="lazy" onerror="this.closest('.gallery-item').hidden=true"><figcaption class="gallery-caption">MOMENT 02</figcaption></figure><figure class="gallery-item"><img src="gallery-03.jpg" alt="Adnan Shuvo gallery photo 3" loading="lazy" onerror="this.closest('.gallery-item').hidden=true"><figcaption class="gallery-caption">MOMENT 03</figcaption></figure><figure class="gallery-item"><img src="gallery-04.jpg" alt="Adnan Shuvo gallery photo 4" loading="lazy" onerror="this.closest('.gallery-item').hidden=true"><figcaption class="gallery-caption">MOMENT 04</figcaption></figure><figure class="gallery-item"><img src="gallery-05.jpg" alt="Adnan Shuvo gallery photo 5" loading="lazy" onerror="this.closest('.gallery-item').hidden=true"><figcaption class="gallery-caption">MOMENT 05</figcaption></figure><figure class="gallery-item"><img src="gallery-06.jpg" alt="Adnan Shuvo gallery photo 6" loading="lazy" onerror="this.closest('.gallery-item').hidden=true"><figcaption class="gallery-caption">MOMENT 06</figcaption></figure><figure class="gallery-item"><img src="gallery-07.jpg" alt="Adnan Shuvo gallery photo 7" loading="lazy" onerror="this.closest('.gallery-item').hidden=true"><figcaption class="gallery-caption">MOMENT 07</figcaption></figure><figure class="gallery-item"><img src="gallery-08.jpg" alt="Adnan Shuvo gallery photo 8" loading="lazy" onerror="this.closest('.gallery-item').hidden=true"><figcaption class="gallery-caption">MOMENT 08</figcaption></figure><figure class="gallery-item"><img src="gallery-09.jpg" alt="Adnan Shuvo gallery photo 9" loading="lazy" onerror="this.closest('.gallery-item').hidden=true"><figcaption class="gallery-caption">MOMENT 09</figcaption></figure></div><p class="gallery-empty" id="galleryEmpty">গ্যালারির ছবিগুলো শিগগিরই এখানে দেখা যাবে।</p>
+      <div class="gallery-grid" aria-label="Adnan Shuvo photo gallery"><figure class="gallery-item"><img src="gallery-01.jpg" alt="Adnan Shuvo gallery photo 1" loading="lazy" decoding="async" onerror="this.closest('.gallery-item').hidden=true"><figcaption class="gallery-caption">MOMENT 01</figcaption></figure><figure class="gallery-item"><img src="gallery-02.jpg" alt="Adnan Shuvo gallery photo 2" loading="lazy" decoding="async" onerror="this.closest('.gallery-item').hidden=true"><figcaption class="gallery-caption">MOMENT 02</figcaption></figure><figure class="gallery-item"><img src="gallery-03.jpg" alt="Adnan Shuvo gallery photo 3" loading="lazy" decoding="async" onerror="this.closest('.gallery-item').hidden=true"><figcaption class="gallery-caption">MOMENT 03</figcaption></figure><figure class="gallery-item"><img src="gallery-04.jpg" alt="Adnan Shuvo gallery photo 4" loading="lazy" decoding="async" onerror="this.closest('.gallery-item').hidden=true"><figcaption class="gallery-caption">MOMENT 04</figcaption></figure><figure class="gallery-item"><img src="gallery-05.jpg" alt="Adnan Shuvo gallery photo 5" loading="lazy" decoding="async" onerror="this.closest('.gallery-item').hidden=true"><figcaption class="gallery-caption">MOMENT 05</figcaption></figure><figure class="gallery-item"><img src="gallery-06.jpg" alt="Adnan Shuvo gallery photo 6" loading="lazy" decoding="async" onerror="this.closest('.gallery-item').hidden=true"><figcaption class="gallery-caption">MOMENT 06</figcaption></figure><figure class="gallery-item"><img src="gallery-07.jpg" alt="Adnan Shuvo gallery photo 7" loading="lazy" decoding="async" onerror="this.closest('.gallery-item').hidden=true"><figcaption class="gallery-caption">MOMENT 07</figcaption></figure><figure class="gallery-item"><img src="gallery-08.jpg" alt="Adnan Shuvo gallery photo 8" loading="lazy" decoding="async" onerror="this.closest('.gallery-item').hidden=true"><figcaption class="gallery-caption">MOMENT 08</figcaption></figure><figure class="gallery-item"><img src="gallery-09.jpg" alt="Adnan Shuvo gallery photo 9" loading="lazy" decoding="async" onerror="this.closest('.gallery-item').hidden=true"><figcaption class="gallery-caption">MOMENT 09</figcaption></figure></div><p class="gallery-empty" id="galleryEmpty">গ্যালারির ছবিগুলো শিগগিরই এখানে দেখা যাবে।</p>
     </div>
   </section>
 
@@ -197,8 +202,9 @@
 <script>
   const menuBtn=document.getElementById('menuBtn');
   const navLinks=document.getElementById('navLinks');
-  menuBtn.addEventListener('click',()=>{const open=navLinks.classList.toggle('open');menuBtn.setAttribute('aria-expanded',String(open));menuBtn.textContent=open?'×':'☰';});
-  navLinks.querySelectorAll('a').forEach(link=>link.addEventListener('click',()=>{navLinks.classList.remove('open');menuBtn.setAttribute('aria-expanded','false');menuBtn.textContent='☰';}));
+  menuBtn.addEventListener('click',()=>{const open=navLinks.classList.toggle('open');menuBtn.setAttribute('aria-expanded',String(open));menuBtn.setAttribute('aria-label',open?'Close navigation':'Open navigation');menuBtn.textContent=open?'×':'☰';});
+  document.addEventListener('keydown',event=>{if(event.key==='Escape'&&navLinks.classList.contains('open')){navLinks.classList.remove('open');menuBtn.setAttribute('aria-expanded','false');menuBtn.setAttribute('aria-label','Open navigation');menuBtn.textContent='☰';menuBtn.focus();}});
+  navLinks.querySelectorAll('a').forEach(link=>link.addEventListener('click',()=>{navLinks.classList.remove('open');menuBtn.setAttribute('aria-expanded','false');menuBtn.setAttribute('aria-label','Open navigation');menuBtn.textContent='☰';}));
   document.getElementById('year').textContent=new Date().getFullYear();
   const galleryItems=[...document.querySelectorAll('.gallery-item')];
   const galleryEmpty=document.getElementById('galleryEmpty');
